@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.admin == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Users collection: users can read/create their own non-admin profile;
+    // role and uid cannot be escalated by the client.
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role == 'user';
+      allow update: if isAdmin()
+        || (isOwner(userId)
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.role == resource.data.role
+          && (!('disabled' in request.resource.data) || request.resource.data.disabled == resource.data.disabled));
+      allow delete: if isAdmin();
+    }
+
+    // Parking slots: readable by anyone for live availability preview, writable only by admins.
+    match /parkingSlots/{slotId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Bookings: users can only read their own bookings; admins can read all.
+    // All mutations are enforced server-side via Cloud Functions transactions.
+    match /bookings/{bookingId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create, update, delete: if false;
+    }
+
+    // Slot reservation blocks: readable by signed-in users to inspect hourly availability.
+    // All mutations happen atomically inside Cloud Functions transactions.
+    match /slotReservations/{blockId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if false;
+    }
+
+    // Activity logs: users can read their own logs; admins can read all.
+    // Written exclusively by Cloud Functions.
+    match /activityLogs/{activityId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create, update, delete: if false;
+    }
+  }
+}

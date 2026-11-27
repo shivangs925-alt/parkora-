@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #101820;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #101820;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #101820;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a4050;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #54d6b5;
+  }
+}
+
+@layer components {
+  .ps-card {
+    @apply bg-[#1D303D] border border-[#2A4050] rounded-2xl transition-all duration-200;
+  }
+
+  .ps-card-hover {
+    @apply ps-card hover:border-[#54D6B5]/60 hover:shadow-glow-teal;
+  }
+
+  .ps-input {
+    @apply w-full bg-[#101820] border border-[#2A4050] rounded-xl px-4 py-2.5 text-white placeholder-[#AAB6C2]/60 focus:outline-none focus:border-[#A8ED65] focus:ring-1 focus:ring-[#A8ED65]/40 transition-colors;
+  }
+
+  .ps-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#A8ED65] hover:bg-[#97de52] text-[#101820] font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 shadow-glow disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .ps-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#172532] hover:bg-[#243B4B] border border-[#2A4050] hover:border-[#54D6B5]/60 text-white font-medium px-5 py-2.5 rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+}
