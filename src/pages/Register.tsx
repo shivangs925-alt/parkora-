@@ -93,7 +93,7 @@ export function Register() {
       <main className="flex-1 flex items-center justify-center px-4 py-10">
         <div className="w-full max-w-lg ps-card p-6 sm:p-8 space-y-6">
           <div className="text-center">
-            <img src="/logo.svg" alt="ParkSmart" className="w-12 h-12 mx-auto mb-3" />
+            <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="ParkSmart" className="w-12 h-12 mx-auto mb-3" />
             <h1 className="font-display font-bold text-2xl text-white">Create Your Account</h1>
             <p className="text-sm text-[#AAB6C2] mt-1">
               {isDemoMode

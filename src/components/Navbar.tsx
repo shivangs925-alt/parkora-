@@ -28,7 +28,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 bg-[#101820]/90 backdrop-blur-lg border-b border-[#2A4050]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <img src="/logo.svg" alt="ParkSmart Logo" className="w-9 h-9" />
+          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="ParkSmart Logo" className="w-9 h-9" />
           <div className="flex flex-col">
             <span className="font-display font-bold text-lg tracking-tight text-white leading-none">
               Park<span className="text-[#A8ED65]">Smart</span>

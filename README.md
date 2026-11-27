@@ -225,6 +225,15 @@ npm --prefix functions run build
 firebase deploy
 ```
 
+### Deploying to GitHub Pages
+
+This repository includes `.github/workflows/deploy.yml` which automatically builds the Vite production bundle with the repository subpath (`/${{ github.event.repository.name }}/`) and adds a `404.html` SPA fallback.
+
+1. Push the repository to GitHub (`main` branch).
+2. In your GitHub repository, open **Settings -> Pages**.
+3. Under **Build and deployment -> Source**, select **GitHub Actions** (do **not** use *Deploy from a branch*, which serves raw unbuilt `index.html` and causes a white screen).
+4. Optional: Add your `VITE_FIREBASE_*` keys under **Settings -> Secrets and variables -> Actions** if using live Firebase instead of Demo Mode.
+
 ---
 
 ## Screenshots

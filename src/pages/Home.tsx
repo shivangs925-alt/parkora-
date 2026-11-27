@@ -332,7 +332,7 @@ export function Home() {
 
           <div className="ps-card p-6 sm:p-8 space-y-5 border-[#54D6B5]/30">
             <img
-              src="/images/smart-parking-illustration.svg"
+              src={`${import.meta.env.BASE_URL}images/smart-parking-illustration.svg`}
               alt="ParkSmart Smart Deck Architecture"
               className="w-full rounded-xl border border-[#2A4050]"
             />

@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
             <Link to="/" className="flex items-center gap-2.5">
-              <img src="/logo.svg" alt="ParkSmart" className="w-9 h-9" />
+              <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="ParkSmart" className="w-9 h-9" />
               <span className="font-display font-bold text-xl text-white">
                 Park<span className="text-[#A8ED65]">Smart</span>
               </span>

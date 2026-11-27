@@ -53,7 +53,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
     <div className="flex flex-col h-full bg-[#172532] border-r border-[#2A4050] w-64">
       <div className="h-16 px-5 flex items-center justify-between border-b border-[#2A4050]">
         <Link to="/" onClick={onClose} className="flex items-center gap-2.5">
-          <img src="/logo.svg" alt="ParkSmart" className="w-8 h-8" />
+          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="ParkSmart" className="w-8 h-8" />
           <div>
             <span className="font-display font-bold text-base text-white">
               Park<span className="text-[#A8ED65]">Smart</span>
